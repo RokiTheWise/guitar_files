@@ -42,7 +42,9 @@ class RingBuffer:
         Add item `x` to the end
         '''
         # TO-DO: implement this
-        if self.size() != self.MAX_CAP:
+        if self.is_full():
+            raise RingBufferFull
+        else:
             if self._front == -1:
                self._front = 0
             self.buffer[self._rear] = x
@@ -50,35 +52,36 @@ class RingBuffer:
                 self._rear = self._rear + 1
             else:
                 self._rear = 0
-        else:
-            raise RingBufferFull
 
     def dequeue(self) -> float:
         '''
         Return and remove item from the front
         '''
         # TO-DO: implement this
-        if self.size() != 0:
+        if self.is_empty():
+            raise RingBufferEmpty
+        else:
             value = self.buffer[self._front]
             self.buffer[self._front] = None
             if self._front != self.MAX_CAP - 1:
                 self._front = self._front + 1
             else:
                 self._front = 0
+
+            if self._front == self._rear and self.buffer[self._front] is None:
+                self._front = -1
+                self._rear = 0
             return value
-        else:
-            raise RingBufferEmpty
             
     def peek(self) -> float:
         '''
         Return (but do not delete) item from the front
         '''
-        if self.size() != 0:
-            return self.buffer[self._front] 
-        else:
-            raise RingBufferEmpty
         # TO-DO: implement this
-        
+        if self.is_empty():
+            raise RingBufferEmpty
+        else:
+            return self.buffer[self._front] 
 
 
 class RingBufferFull(Exception):
