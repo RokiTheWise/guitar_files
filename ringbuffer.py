@@ -73,7 +73,10 @@ class RingBuffer:
         '''
         Return (but do not delete) item from the front
         '''
-        return self.buffer[self._front] 
+        if self.size() != 0:
+            return self.buffer[self._front] 
+        else:
+            raise RingBufferEmpty
         # TO-DO: implement this
         
 
