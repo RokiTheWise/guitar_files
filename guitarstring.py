@@ -47,6 +47,7 @@ class GuitarString:
         '''
         # Replace all N items in the ring buffer with random values from -0.5 to +0.5
         # First, empty the buffer by dequeuing all items
+        self._time = 0
         while not self.buffer.is_empty():
             self.buffer.dequeue()
         
@@ -87,3 +88,6 @@ class GuitarString:
         '''
         # Return the number of times tick() was called
         return self._time
+    
+    def setTime(self, x):
+        self._time = x
