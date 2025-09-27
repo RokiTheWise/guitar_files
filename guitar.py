@@ -24,6 +24,7 @@ if __name__ == '__main__':
         if n_iters == 1000:
             stdkeys.poll()
             n_iters = 0
+            print(len(plucked_Strings))
         n_iters += 1
 
         if stdkeys.has_next_key_typed():

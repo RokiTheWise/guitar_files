@@ -5,83 +5,81 @@ class RingBuffer:
         '''
         Create an empty ring buffer, with given max capacity
         '''
-        # TO-DO: implement this
         self.MAX_CAP = capacity
-        self._front = -1
-        self._rear =  0
+        self._front = 0
+        self._rear = 0
         self.buffer = [None] * capacity
+        self._count = 0  # Explicitly track the number of items
 
     def size(self) -> int:
         '''
         Return number of items currently in the buffer
         '''
-        # TO-DO: implement this
-        if self._front == -1:
-            return 0
-        elif self._rear > self._front:
-            return self._rear - self._front
-        else:
-            return self.MAX_CAP - (self._front - self._rear)
+        return self._count
 
     def is_empty(self) -> bool:
         '''
         Is the buffer empty (size equals zero)?
         '''
-        # TO-DO: implement this
-        return self.size() == 0
+        return self._count == 0
         
     def is_full(self) -> bool:
         '''
         Is the buffer full (size equals capacity)?
         '''
-        # TO-DO: implement this
-        return self.size() == self.MAX_CAP
+        return self._count == self.MAX_CAP
 
     def enqueue(self, x: float):
         '''
         Add item `x` to the end
         '''
-        # TO-DO: implement this
         if self.is_full():
             raise RingBufferFull
-        else:
-            if self._front == -1:
-               self._front = 0
-            self.buffer[self._rear] = x
-            if self._rear != self.MAX_CAP - 1:
-                self._rear = self._rear + 1
-            else:
-                self._rear = 0
+        
+        # Put item at _rear and increment _rear
+        self.buffer[self._rear] = x
+        self._rear = (self._rear + 1) % self.MAX_CAP
+        self._count += 1
+
+    """def enqueue(self, x: float):
+    if self.is_full():
+        raise RingBufferFull
+    
+    self.buffer[self._rear] = x
+    
+    # This is my first sample, it works too but the modulo above works much faster since no if else
+    if self._rear == self.MAX_CAP - 1:
+        self._rear = 0  # Wrap to beginning
+    else:
+        self._rear = self._rear + 1  # Normal increment
+    
+    self._count += 1""" 
+
+        
 
     def dequeue(self) -> float:
         '''
         Return and remove item from the front
         '''
-        # TO-DO: implement this
         if self.is_empty():
             raise RingBufferEmpty
-        else:
-            value = self.buffer[self._front]
-            self.buffer[self._front] = None
-            if self._front != self.MAX_CAP - 1:
-                self._front = self._front + 1
-            else:
-                self._front = 0
-
-            if self._front == self._rear and self.buffer[self._front] is None:
-                self._front = -1
-                self._rear = 0
-            return value
+        
+        # Take item from _front and increment _front
+        value = self.buffer[self._front]
+        self._front = (self._front + 1) % self.MAX_CAP
+        #this one is just the same, derived from above
+        self._count -= 1
+        return value
+            
             
     def peek(self) -> float:
         '''
         Return (but do not delete) item from the front
         '''
-        # TO-DO: implement this
         if self.is_empty():
             raise RingBufferEmpty
-        else:
-            return self.buffer[self._front] 
+        
+        return self.buffer[self._front] 
 
 
 class RingBufferFull(Exception):
