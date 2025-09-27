@@ -33,14 +33,20 @@ if __name__ == '__main__':
                 plucked_Strings.add(Strings[keyboard.index(key)])
 
         sample = 0
-        for x in plucked_Strings.copy():
+        inactive_strings = []
+        for x in plucked_Strings:
             if x.time() > 220500:
-                plucked_Strings.remove(x)
+                inactive_strings.append(x)
+                continue
             sample += x.sample()              
             x.tick()
 
+        for x in inactive_strings:
+            plucked_Strings.remove(x)
+            
         sample = max(-1.0, min(1.0, sample))
         play_sample(sample)
+
 
 
         #220,500 Decay Time after which remove from the set

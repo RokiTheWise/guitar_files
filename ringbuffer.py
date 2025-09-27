@@ -53,6 +53,7 @@ class RingBuffer:
             raise RingBufferEmpty
         
         value = self.buffer[self._front]
+        self.buffer[self._front] = None
         self._front = (self._front + 1) % self.MAX_CAP #sets back to 0 if front has reached the end of the buffer
         self._count -= 1
         return value

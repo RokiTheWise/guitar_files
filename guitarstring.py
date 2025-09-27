@@ -46,11 +46,9 @@ class GuitarString:
         Set the buffer to white noise, these are just some random noise that happens when you initially pluck a string
         '''
         # Replace all N items in the ring buffer with random values from -0.5 to +0.5
-        # First, empty the buffer by dequeuing all items
         self._time = 0
-        while not self.buffer.is_empty():
-            self.buffer.dequeue()
-        
+        # First, empty the buffer by dequeuing all items (by setting empty buffer)
+        self.buffer = RingBuffer(self.capacity)
         # Then fill it with random noise
         for _ in range(self.capacity):
             noise = random.uniform(-0.5, 0.5)
