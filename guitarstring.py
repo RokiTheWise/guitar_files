@@ -88,6 +88,3 @@ class GuitarString:
         '''
         # Return the number of times tick() was called
         return self._time
-    
-    def setTime(self, x):
-        self._time = x

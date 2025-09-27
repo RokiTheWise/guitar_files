@@ -28,8 +28,8 @@ if __name__ == '__main__':
         n_iters += 1
 
         if stdkeys.has_next_key_typed():
-            key = stdkeys.next_key_typed() 
-            if key in keyboard:
+            key = stdkeys.next_key_typed().lower() 
+            if key in keyboard and len(key) == 1:
                 Strings[keyboard.index(key)].pluck()
                 plucked_Strings.add(Strings[keyboard.index(key)])
 
