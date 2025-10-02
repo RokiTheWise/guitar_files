@@ -2,21 +2,34 @@ from guitarstring import GuitarString
 from stdaudio import play_sample
 import stdkeys
 
-if __name__ == '__main__':
-    # initialize window
-    stdkeys.create_window()
+# a function that initializes the values of the keys to be plucked
+def initialize():
+    global CONCERT_LIST, Strings, octave_balance, octave_val, STANDARD_HZ, SEMITONE_RATIO
     CONCERT_LIST = []
-    for i in range (0,20):
-        CONCERT_LIST.append(440 * 1.059463**(i-12))
-    
+    for i in range(0, 20):
+        CONCERT_LIST.append(STANDARD_HZ * (SEMITONE_RATIO ** (i - octave_val)))
     Strings = []
     for i in CONCERT_LIST:
         Strings.append(GuitarString(i))
+    print(f"you are in Octave: {octave_balance}")
+
+if __name__ == '__main__':
+
+
+    print("----- Welcome to Guitar Simulator -----")
+    # initialize window
+    stdkeys.create_window()
+
+    octave_balance = 0 #the balance of the octave to determine your loc
+    scale_rate = 12 #rate of which octave val decreases to shift
+    octave_val = 12 #the number subtracted to i to fullfill the Hz requirement
+    STANDARD_HZ = 440 #standard hz sampling rate
+    SEMITONE_RATIO = 1.059463 #2^(1/12)
+    initialize()
 
     keyboard = "q2we4r5ty7u8i9op-[=]"
     plucked_Strings = set()
     
-    print("----- Welcome to Guitar Simulator -----")
 
     #done
     n_iters = 0
@@ -31,6 +44,14 @@ if __name__ == '__main__':
             if key in keyboard and len(key) == 1:
                 Strings[keyboard.index(key)].pluck()
                 plucked_Strings.add(Strings[keyboard.index(key)])
+            elif key == '.':
+                octave_balance += 1
+                octave_val -= scale_rate
+                initialize()
+            elif key == ',':
+                octave_balance -= 1
+                octave_val += scale_rate
+                initialize()
 
         sample = 0
         inactive_strings = []
