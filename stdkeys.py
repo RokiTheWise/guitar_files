@@ -105,7 +105,9 @@ def _checkForEvents():
         if event.type == pygame.QUIT:
             sys.exit()
         elif event.type == pygame.KEYDOWN:
-            _keysTyped = [event.unicode] + _keysTyped
+            _keysTyped = [("press",event.unicode)] + _keysTyped
+        elif event.type == pygame.KEYUP:
+            _keysTyped = [("release", event.unicode)] + _keysTyped
 
 #-----------------------------------------------------------------------
 # Functions for retrieving keys

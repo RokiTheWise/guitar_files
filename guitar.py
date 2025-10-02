@@ -25,6 +25,7 @@ if __name__ == '__main__':
     octave_val = 12 #the number subtracted to i to fullfill the Hz requirement
     STANDARD_HZ = 440 #standard hz sampling rate
     SEMITONE_RATIO = 1.059463 #2^(1/12)
+    sustain = False
     initialize()
 
     keyboard = "q2we4r5ty7u8i9op-[=]"
@@ -40,23 +41,30 @@ if __name__ == '__main__':
         n_iters += 1
 
         if stdkeys.has_next_key_typed():
-            key = stdkeys.next_key_typed().lower() 
+            action, key = stdkeys.next_key_typed()
             if key in keyboard and len(key) == 1:
-                Strings[keyboard.index(key)].pluck()
-                plucked_Strings.add(Strings[keyboard.index(key)])
-            elif key == '.':
+                s = Strings[keyboard.index(key)]
+                if action == "press":
+                    s.pluck()
+                    s.sethold()
+                    plucked_Strings.add(s)
+                elif action == "release":
+                    s.setreg()
+            elif key == '.' and action == "press":
                 octave_balance += 1
                 octave_val -= scale_rate
                 initialize()
-            elif key == ',':
+            elif key == ',' and action == "press":
                 octave_balance -= 1
                 octave_val += scale_rate
                 initialize()
 
+
+    
         sample = 0
-        inactive_strings = []
+        inactive_strings = []   
         for x in plucked_Strings:
-            if x.time() > 220500:
+            if x.showdecay() < 1 and x.time() > 220500:
                 inactive_strings.append(x)
                 continue
             sample += x.sample()              

@@ -18,6 +18,7 @@ class GuitarString:
             self.buffer.enqueue(0.0)
         # initialize tick counter
         self._time = 0
+        self.decay = 0.996
 
     @classmethod
     def make_from_array(cls, init: list[int]):
@@ -66,7 +67,7 @@ class GuitarString:
         
         # 3. Add to the end the average of the first two samples, multiplied by decay factor
         average = (first_sample + second_sample) / 2.0
-        new_sample = average * 0.996  # energy decay factor
+        new_sample = average * self.decay  # energy decay factor
         self.buffer.enqueue(new_sample)
         
         # Increment time counter
@@ -85,3 +86,13 @@ class GuitarString:
         '''
         # Return the number of times tick() was called
         return self._time
+    
+    def sethold(self):
+        self.decay = 1
+    
+    def setreg(self):
+        self.decay = 0.996
+        self._time = 0
+
+    def showdecay(self) -> float:
+        return self.decay
